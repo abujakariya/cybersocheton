@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Shield,
   Phone,
-  Flag,
   Bell,
   AlertCircle,
   CheckCircle,
@@ -22,23 +21,6 @@ export default function HomePage() {
   const [posterOpen, setPosterOpen] = useState(true);
   const [liveNotices, setLiveNotices] = useState([]);
   const [liveTicker, setLiveTicker] = useState([]);
-  const [liveClock, setLiveClock] = useState("");
-
-  useEffect(() => {
-    const updateClock = () => {
-      setLiveClock(
-        new Date().toLocaleTimeString("en-GB", {
-          timeZone: "Asia/Dhaka",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-    };
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleNewsSync = useCallback((data) => {
     if (data?.notices) setLiveNotices(data.notices);
@@ -58,29 +40,6 @@ export default function HomePage() {
             <span>বাংলাদেশ সাইবার সচেতনতা পোর্টাল ২০২৬ | Bangladesh Cyber Awareness Portal</span>
           </div>
           <div className="top-actions">
-            {liveClock && (
-              <span
-                className="mono"
-                style={{
-                  background: "#1e293b",
-                  color: "#22c55e",
-                  padding: "3px 10px",
-                  borderRadius: "4px",
-                  fontSize: "0.8rem",
-                  fontWeight: 700,
-                }}
-              >
-                BDT {liveClock}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setPosterOpen(true)}
-              className="poster-reopen-btn"
-            >
-              <Flag size={14} />
-              জাতীয় দিবস পোস্টার দেখুন
-            </button>
             <a href="#helplines" className="emergency-pill">
               <Phone size={13} />
               জরুরি সেবা: ৯৯৯ | ১০৯
@@ -208,16 +167,11 @@ export default function HomePage() {
           </div>
 
           <aside className="hero-notice-box">
-            <div className="notice-box-title" style={{ justifyContent: "space-between" }}>
+            <div className="notice-box-title">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <AlertCircle size={18} color="#f42a41" />
                 <span>জরুরি সাইবার নোটিশ বোর্ড</span>
               </span>
-              {liveClock && (
-                <span className="mono" style={{ fontSize: "0.75rem", color: "#006a4e", fontWeight: 700 }}>
-                  {liveClock} BDT
-                </span>
-              )}
             </div>
             <ul className="notice-list">
               {liveNotices.length > 0 ? (
@@ -310,6 +264,12 @@ export default function HomePage() {
           <div className="footer-bottom">
             <span>© ২০২৬ Cyber Socheton (সাইবার সচেতন) — সর্বস্বত্ব সংরক্ষিত।</span>
             <span>সচেতন হোন • নিরাপদ থাকুন • ডিজিটাল বাংলাদেশ গড়ুন</span>
+            <span>
+              Developer by{" "}
+              <a href="https://abujakariya.github.io/portfolio" target="_blank" rel="noreferrer">
+                Md. Abu Jakariya
+              </a>
+            </span>
           </div>
         </div>
       </footer>

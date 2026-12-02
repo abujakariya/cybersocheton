@@ -1,49 +1,37 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Newspaper, RefreshCw, Clock } from "lucide-react";
+import { Newspaper, RefreshCw } from "lucide-react";
+import { CYBER_NEWS_ITEMS } from "@/data/cyberNews";
 
 export default function LiveNewsSection({ onNewsSync }) {
-  const [news, setNews] = useState([]);
-  const [liveTime, setLiveTime] = useState("");
+  const [news, setNews] = useState(CYBER_NEWS_ITEMS);
   const [loading, setLoading] = useState(false);
 
   const fetchNews = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/cyber-news", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        setNews(data.latestNews || []);
-        if (onNewsSync) onNewsSync(data);
+      const res = await fetch("api/cyber-news", { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Cyber news request failed: ${res.status}`);
       }
-    } catch {
-      // Keep existing state if offline
+
+      const data = await res.json();
+      if (Array.isArray(data.latestNews) && data.latestNews.length > 0) {
+        setNews(data.latestNews);
+      }
+      if (onNewsSync) onNewsSync(data);
+    } catch (error) {
+      console.error("Unable to refresh cyber news; showing bundled news instead.", error);
     } finally {
       setLoading(false);
     }
   }, [onNewsSync]);
 
   useEffect(() => {
-    const tickClock = () => {
-      setLiveTime(
-        new Date().toLocaleTimeString("en-GB", {
-          timeZone: "Asia/Dhaka",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-    };
-    tickClock();
-    const clockInterval = setInterval(tickClock, 1000);
-
     fetchNews();
     const newsInterval = setInterval(fetchNews, 20000);
-    return () => {
-      clearInterval(clockInterval);
-      clearInterval(newsInterval);
-    };
+    return () => clearInterval(newsInterval);
   }, [fetchNews]);
 
   return (
@@ -69,10 +57,6 @@ export default function LiveNewsSection({ onNewsSync }) {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <span className="badge-green mono" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <Clock size={13} />
-              লাইভ সময়: {liveTime || "সিঙ্ক হচ্ছে..."} (BDT)
-            </span>
             <button
               type="button"
               onClick={fetchNews}
@@ -132,7 +116,6 @@ export default function LiveNewsSection({ onNewsSync }) {
                 }}
               >
                 <span>{item.source}</span>
-                <span className="mono">{liveTime || "LIVE"}</span>
               </div>
             </article>
           ))}

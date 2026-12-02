@@ -107,24 +107,6 @@ button {
   gap: 6px;
 }
 
-.poster-reopen-btn {
-  background: var(--bd-green);
-  color: var(--bd-white);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 3px 10px;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s;
-}
-
-.poster-reopen-btn:hover {
-  background: var(--bd-green-dark);
-}
-
 /* Main Header */
 .main-header {
   background: var(--bd-white);

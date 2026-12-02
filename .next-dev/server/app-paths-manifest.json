@@ -1,0 +1,4 @@
+{
+  "/api/cyber-news/route": "app/api/cyber-news/route.js",
+  "/page": "app/page.js"
+}

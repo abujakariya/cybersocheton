@@ -152,25 +152,43 @@ export default function SafetyAndLawsSection() {
               >
                 <div>
                   <h3 style={{ fontSize: "1.02rem", fontWeight: 700, color: "#0f172a" }}>
-                    {contact.name}
+                    {contact.website ? (
+                      <a href={contact.website} target="_blank" rel="noreferrer">
+                        {contact.name}
+                      </a>
+                    ) : (
+                      contact.name
+                    )}
                   </h3>
-                  <p style={{ fontSize: "0.88rem", color: "#475569", marginTop: "6px" }}>
-                    {contact.desc}
-                  </p>
+                  {!contact.website && (
+                    <p style={{ fontSize: "0.88rem", color: "#475569", marginTop: "6px" }}>
+                      {contact.desc}
+                    </p>
+                  )}
+                  {contact.website && (
+                    <p style={{ fontSize: "0.88rem", color: "#475569", marginTop: "6px", lineHeight: 1.6 }}>
+                      {contact.desc}
+                    </p>
+                  )}
                 </div>
-                <div
-                  className="mono"
-                  style={{
-                    fontSize: "1.35rem",
-                    fontWeight: 700,
-                    color: "#006a4e",
-                    background: "#e8f5f0",
-                    padding: "8px 12px",
-                    borderRadius: "6px",
-                    textAlign: "center",
-                  }}
-                >
-                  {contact.number}
+                <div>
+                  <a
+                    href={`tel:${contact.number.replace(/-/g, "")}`}
+                    className="mono"
+                    style={{
+                      fontSize: "1.35rem",
+                      fontWeight: 700,
+                      color: "#006a4e",
+                      background: "#e8f5f0",
+                      padding: "8px 12px",
+                      borderRadius: "6px",
+                      textAlign: "center",
+                      textDecoration: "none",
+                      display: "block",
+                    }}
+                  >
+                    {contact.number}
+                  </a>
                 </div>
               </div>
             ))}

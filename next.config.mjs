@@ -3,7 +3,8 @@
 const nextConfig = {
   reactStrictMode: true,
   output: 'export',
-  basePath: '/cybersocheton',
+  distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
+  basePath: process.env.NODE_ENV === 'production' ? '/cybersocheton' : '',
   trailingSlash: true,
   images: {
     unoptimized: true,
